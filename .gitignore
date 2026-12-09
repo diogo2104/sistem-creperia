@@ -15,3 +15,13 @@
 Thumbs.db
 node_modules/
 dist/
+
+# Configuração local de deploy e cópias de banco
+backend/.kamal/secrets.local
+backend/.kamal/secrets.*.local
+.envrc
+.envrc.local
+*.dump
+*.sql.gz
+*.sqlite-wal
+*.sqlite-shm
