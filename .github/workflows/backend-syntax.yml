@@ -1,0 +1,39 @@
+name: Backend Ruby syntax
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend-syntax.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend-syntax.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Ruby for syntax checks
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3.0'
+          working-directory: backend
+          bundler-cache: false
+      - name: Check Gemfile syntax
+        run: ruby -c Gemfile
+      - name: Check Ruby source syntax
+        run: find app config db test -type f -name '*.rb' -print0 | xargs -0 -r -n1 ruby -c
