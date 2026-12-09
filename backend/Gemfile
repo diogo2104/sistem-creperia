@@ -6,7 +6,7 @@ ruby "3.3.0"
 gem "rails", "~> 8.1.0"   
  
 # Banco de dados 
-gem "pg", "~> 1.5"
+gem "pg", "~> 1.7"
 
 # Servidor web
 gem "puma", ">= 5.0"
