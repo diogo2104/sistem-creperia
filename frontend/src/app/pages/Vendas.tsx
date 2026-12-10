@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { cashPayment, lineTotalCents, orderTotalCents } from "../lib/money";
 import { motion, AnimatePresence } from "motion/react";
 import { Plus, Search, User, CreditCard, Clock, Check, ShoppingBag, Bike, UtensilsCrossed, X, DollarSign } from "lucide-react";
 
@@ -67,8 +68,8 @@ const pedidosMock: Pedido[] = [
     id: 1,
     numero: "#001",
     items: [
-      { produto: produtosMock[0], quantidade: 2 },
-      { produto: produtosMock[3], quantidade: 1 },
+      { produto: produtosMock[0], quantidade: 2, adicionais: [], observacao: "" },
+      { produto: produtosMock[3], quantidade: 1, adicionais: [], observacao: "" },
     ],
     total: 54.70,
     vendedor: "Ana Silva",
@@ -80,7 +81,7 @@ const pedidosMock: Pedido[] = [
   {
     id: 2,
     numero: "#002",
-    items: [{ produto: produtosMock[1], quantidade: 1 }],
+    items: [{ produto: produtosMock[1], quantidade: 1, adicionais: [], observacao: "" }],
     total: 20.90,
     vendedor: "João Santos",
     status: "aguardando-pagamento",
@@ -142,19 +143,9 @@ export default function Vendas() {
     );
   };
 
-  const calcularTotal = () => {
-    return carrinho.reduce((total, item) => {
-      const precoBase = item.produto.preco * item.quantidade;
-      const precoAdicionais = item.adicionais.reduce((sum, ad) => sum + ad.preco, 0) * item.quantidade;
-      return total + precoBase + precoAdicionais;
-    }, 0);
-  };
+  const calcularTotal = () => orderTotalCents(carrinho) / 100;
 
-  const calcularTotalItem = (item: ItemPedido) => {
-    const precoBase = item.produto.preco * item.quantidade;
-    const precoAdicionais = item.adicionais.reduce((sum, ad) => sum + ad.preco, 0) * item.quantidade;
-    return precoBase + precoAdicionais;
-  };
+  const calcularTotalItem = (item: ItemPedido) => lineTotalCents(item) / 100;
 
   const confirmarPedido = () => {
     if (carrinho.length === 0) return;
@@ -196,12 +187,17 @@ export default function Vendas() {
   const processarPagamento = () => {
     if (!pedidoParaPagamento) return;
 
-    const valorPagoNum = parseFloat(valorPago) || 0;
-    const troco = formaPagamento === "dinheiro" ? valorPagoNum - pedidoParaPagamento.total : 0;
-
-    if (formaPagamento === "dinheiro" && valorPagoNum < pedidoParaPagamento.total) {
-      alert("Valor pago insuficiente!");
-      return;
+    let valorPagoNum = pedidoParaPagamento.total;
+    let troco = 0;
+    if (formaPagamento === "dinheiro") {
+      try {
+        const payment = cashPayment(pedidoParaPagamento.total, valorPago);
+        valorPagoNum = payment.paid;
+        troco = payment.change;
+      } catch (error) {
+        alert(error instanceof Error ? error.message : "Valor pago inválido.");
+        return;
+      }
     }
 
     const pedidoFinalizado = {
