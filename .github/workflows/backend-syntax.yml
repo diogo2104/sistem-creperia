@@ -55,4 +55,4 @@ jobs:
           node-version: '22'
       - name: Run standalone money tests
         working-directory: frontend
-        run: node --experimental-strip-types --test tests/money.test.mjs
+        run: node --experimental-strip-types --test tests/money.test.mjs tests/demoId.test.mjs

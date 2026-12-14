@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { createDemoIdSequence } from "../lib/demoId";
 import { motion, AnimatePresence } from "motion/react";
 import { Plus, Search, Edit, Trash2, UserCheck, UserX, X, Eye } from "lucide-react";
 
@@ -22,6 +23,7 @@ const usuariosMock: Usuario[] = [
 
 export default function Usuarios() {
   const [usuarios, setUsuarios] = useState<Usuario[]>(usuariosMock);
+  const [allocateDemoId] = useState(() => createDemoIdSequence(usuariosMock));
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFiltro, setStatusFiltro] = useState<"todos" | "ativo" | "inativo">("todos");
   const [usuarioEditando, setUsuarioEditando] = useState<Usuario | null>(null);
@@ -67,7 +69,8 @@ export default function Usuarios() {
     if (usuarioEditando) {
       setUsuarios(usuarios.map(u => u.id === usuario.id ? usuario : u));
     } else {
-      setUsuarios([...usuarios, { ...usuario, id: usuarios.length + 1 }]);
+      const id = allocateDemoId();
+      setUsuarios(previous => [...previous, { ...usuario, id }]);
     }
     setMostrarModal(false);
   };

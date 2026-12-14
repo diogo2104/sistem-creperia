@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { createDemoIdSequence } from "../lib/demoId";
 import { motion, AnimatePresence } from "motion/react";
 import { Plus, Search, Edit, Trash2, X } from "lucide-react";
 
@@ -31,6 +32,7 @@ const produtosMock: Produto[] = [
 
 export default function Produtos() {
   const [produtos, setProdutos] = useState<Produto[]>(produtosMock);
+  const [allocateDemoId] = useState(() => createDemoIdSequence(produtosMock));
   const [searchTerm, setSearchTerm] = useState("");
   const [categoriaFiltro, setCategoriaFiltro] = useState<string>("Todos");
   const [mostrarModal, setMostrarModal] = useState(false);
@@ -64,7 +66,8 @@ export default function Produtos() {
     if (produtoEditando) {
       setProdutos(produtos.map(p => p.id === produto.id ? produto : p));
     } else {
-      setProdutos([...produtos, { ...produto, id: produtos.length + 1 }]);
+      const id = allocateDemoId();
+      setProdutos(previous => [...previous, { ...produto, id }]);
     }
     setMostrarModal(false);
   };

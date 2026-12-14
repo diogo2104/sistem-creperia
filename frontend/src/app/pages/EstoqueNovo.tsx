@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { createDemoIdSequence } from "../lib/demoId";
 import { motion, AnimatePresence } from "motion/react";
 import { Plus, Search, Edit, Trash2, AlertTriangle, X } from "lucide-react";
 
@@ -31,6 +32,7 @@ const estoqueMock: ItemEstoque[] = [
 
 export default function EstoqueNovo() {
   const [estoque, setEstoque] = useState<ItemEstoque[]>(estoqueMock);
+  const [allocateDemoId] = useState(() => createDemoIdSequence(estoqueMock));
   const [searchTerm, setSearchTerm] = useState("");
   const [categoriaFiltro, setCategoriaFiltro] = useState("Todos");
   const [mostrarModal, setMostrarModal] = useState(false);
@@ -68,7 +70,8 @@ export default function EstoqueNovo() {
     if (itemEditando) {
       setEstoque(estoque.map(e => e.id === item.id ? item : e));
     } else {
-      setEstoque([...estoque, { ...item, id: estoque.length + 1 }]);
+      const id = allocateDemoId();
+      setEstoque(previous => [...previous, { ...item, id }]);
     }
     setMostrarModal(false);
   };

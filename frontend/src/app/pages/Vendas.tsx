@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { createDemoIdSequence } from "../lib/demoId";
 import { cashPayment, lineTotalCents, orderTotalCents } from "../lib/money";
 import { motion, AnimatePresence } from "motion/react";
 import { Plus, Search, User, CreditCard, Clock, Check, ShoppingBag, Bike, UtensilsCrossed, X, DollarSign } from "lucide-react";
@@ -94,6 +95,7 @@ const pedidosMock: Pedido[] = [
 export default function Vendas() {
   const [carrinho, setCarrinho] = useState<ItemPedido[]>([]);
   const [pedidos, setPedidos] = useState<Pedido[]>(pedidosMock);
+  const [allocateDemoId] = useState(() => createDemoIdSequence(pedidosMock));
   const [vendedor] = useState("Ana Silva");
   const [searchTerm, setSearchTerm] = useState("");
   const [tipoPedido, setTipoPedido] = useState<TipoPedido>("consumo-local");
@@ -158,9 +160,10 @@ export default function Vendas() {
   };
 
   const finalizarPedido = () => {
+    const id = allocateDemoId();
     const novoPedido: Pedido = {
-      id: pedidos.length + 1,
-      numero: `#${String(pedidos.length + 1).padStart(3, "0")}`,
+      id,
+      numero: `#${String(id).padStart(3, "0")}`,
       items: carrinho,
       total: calcularTotal(),
       vendedor,
@@ -173,7 +176,7 @@ export default function Vendas() {
       mesa: tipoPedido === "consumo-local" ? mesaSelecionada! : undefined,
     };
 
-    setPedidos([novoPedido, ...pedidos]);
+    setPedidos(previous => [novoPedido, ...previous]);
     setCarrinho([]);
     setMostrarFinalizacao(false);
     setMesaSelecionada(null);
@@ -643,9 +646,10 @@ export default function Vendas() {
                     </button>
                     <button
                       onClick={() => {
+                        const id = allocateDemoId();
                         const novoPedido: Pedido = {
-                          id: pedidos.length + 1,
-                          numero: `#${String(pedidos.length + 1).padStart(3, "0")}`,
+                          id,
+                          numero: `#${String(id).padStart(3, "0")}`,
                           items: carrinho,
                           total: calcularTotal(),
                           vendedor,
@@ -657,7 +661,7 @@ export default function Vendas() {
                           tipo: tipoPedido,
                           formaPagamento: "dinheiro",
                         };
-                        setPedidos([novoPedido, ...pedidos]);
+                        setPedidos(previous => [novoPedido, ...previous]);
                         setCarrinho([]);
                         setMostrarFinalizacao(false);
                         setMesaSelecionada(null);
