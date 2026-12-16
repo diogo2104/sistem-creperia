@@ -31,12 +31,6 @@ jobs:
         with:
           node-version: '22'
       - name: Install dependencies
-        shell: bash
-        run: |
-          if [ ! -f package-lock.json ]; then
-            echo "::warning::No committed lockfile; this build resolves dependencies provisionally."
-            npm install --package-lock-only --ignore-scripts
-          fi
-          npm ci
+        run: npm ci
       - name: Build frontend
         run: npm run build
