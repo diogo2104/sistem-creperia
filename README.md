@@ -50,3 +50,9 @@ Os testes não precisam de Rails inicializado, PostgreSQL ou dependências npm. 
 - `docs/architecture.md`: arquitetura atual, proposta e critérios de integração.
 
 **Autor:** Diogo Alessandro de Paula.
+
+## Configuração segura do Docker Compose (proposta em revisão)
+
+Antes de executar `docker compose up --build`, defina `POSTGRES_PASSWORD` no ambiente do terminal ou em um arquivo `.env` local ignorado pelo Git. Use uma senha exclusiva e forte; não publique o valor. O Compose desta revisão rejeita senha ausente ou vazia. Exemplo para criar uma senha local (não cole a saída no Git): `openssl rand -hex 32`.
+
+Em instalações existentes, alterar a variável não redefine automaticamente a senha do usuário no volume PostgreSQL. Faça backup e coordene a rotação da credencial no banco antes de alterar o ambiente; não remova volumes para corrigir autenticação. Esta mudança está sujeita à validação de inicialização e conexão com Docker/PostgreSQL.
