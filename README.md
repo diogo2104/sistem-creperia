@@ -20,11 +20,11 @@ React, TypeScript, Vite, Ruby on Rails, PostgreSQL e Docker Compose.
 
 ```sh
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-Abra a URL exibida pelo Vite. O frontend não necessita de banco de dados para a demonstração. O lockfile npm ainda precisa ser gerado e validado antes de exigir instalações reproduzíveis. Não informe dados reais.
+Abra a URL exibida pelo Vite. O frontend não necessita de banco de dados para a demonstração. A branch de revisão inclui um lockfile npm v3 obtido de um manifesto idêntico (conferido por hash Git); a instalação com `npm ci` e a build integral ainda precisam ser executadas e validadas. Não informe dados reais.
 
 ## Backend planejado
 
