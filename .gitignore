@@ -25,3 +25,14 @@ backend/.kamal/secrets.*.local
 *.sql.gz
 *.sqlite-wal
 *.sqlite-shm
+
+# GitHub Master: prevent accidental local credential tracking
+.envrc.*
+id_rsa
+id_ed25519
+id_ecdsa
+id_dsa
+.netrc
+.pypirc
+credentials.json
+*.p8
