@@ -1,6 +1,7 @@
 import { Link, useLocation, useNavigate } from "react-router";
 import { ShoppingCart, Package, BarChart3, Users, Settings, LogOut, UtensilsCrossed } from "lucide-react";
 import { motion } from "motion/react";
+import logo from "../../imports/logo.png";
 
 const menuItems = [
   { path: "/vendas", icon: ShoppingCart, label: "Vendas" },
@@ -16,8 +17,8 @@ export default function Sidebar() {
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    localStorage.removeItem("authenticated");
-    navigate("/login");
+    sessionStorage.removeItem("creperia-demo");
+    navigate("/login", { replace: true });
   };
 
   return (
@@ -25,7 +26,7 @@ export default function Sidebar() {
       <div className="p-6 border-b border-gray-200 bg-black">
         <div className="flex flex-col items-center gap-3">
           <img
-            src="/src/imports/logo.png"
+            src={logo}
             alt="Creperia Mix Sabores"
             className="w-40 h-40 rounded-full object-cover"
           />
