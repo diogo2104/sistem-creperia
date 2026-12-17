@@ -1,5 +1,11 @@
 # Sistema Creperia
 
+**Resumo técnico:** Protótipo de gestão para alimentação com React e Rails.
+
+**Para revisão de código:** [Arquitetura](docs/architecture-overview.md) · [Segurança](SECURITY.md) · [Revisão em andamento](https://github.com/diogo2104/sistem-creperia/pull/1) · [CI](https://github.com/diogo2104/sistem-creperia/actions)
+
+**Validação (17/12/2026):** A revisão inclui regras de valores e lockfile frontend; Ruby/Bundler, persistência e autorização pendentes. As alterações do PR não equivalem a uma versão homologada.
+
 Protótipo de gestão comercial para estabelecimentos do ramo alimentício, com interface React e estrutura de backend Ruby on Rails.
 
 ## Estado atual
