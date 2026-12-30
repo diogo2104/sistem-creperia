@@ -1,5 +1,5 @@
 # Sistema Creperia
- 
+
 **Resumo técnico:** Protótipo de gestão para alimentação com React e Rails.
 
 **Para revisão de código:** [Arquitetura](docs/architecture-overview.md) · [Segurança](SECURITY.md) · [Revisão em andamento](https://github.com/diogo2104/sistem-creperia/pull/1) · [CI](https://github.com/diogo2104/sistem-creperia/actions)
